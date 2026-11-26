@@ -1,0 +1,100 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+   "provider": {
+      "ollama": {
+        "npm": "@ai-sdk/openai-compatible",
+        "settings": {
+          "baseURL": "http://localhost:11434/v1", 
+          "headerTimeout": false, 
+          "chunkTimeout": false
+        },
+        "models": {
+          "qwen3.6:35b-a3b-mxfp8": {
+              "name": "qwen3.6:35b-a3b-mxfp8",
+              "tools": true,
+              "attachment": true,
+              "modalities": {
+                "input": ["text", "image"],
+                "output": ["text"]
+            }
+          },
+          "qwen3.6:35b-a3b-coding-mxfp8": {
+            "name": "qwen3.6:35b-a3b-coding-mxfp8",
+            "tools": true,
+            "attachment": true,
+            "modalities": {
+              "input": ["text", "image"],
+              "output": ["text"]
+            }
+          },
+          "qwen3.8:27b-mxfp8": {
+            "name": "qwen3.8:27b-mxfp8",
+            "tools": true,
+            "attachment": true,
+            "modalities": {
+              "input": ["text", "image"],
+              "output": ["text"]
+            }        
+          },
+          "qwen3.8:27b-mtp-q8_0": {
+            "name": "qwen3.8:27b-mtp-q8_0",
+            "tools": true,
+            "attachment": true,
+            "modalities": {
+              "input": ["text", "image"],
+              "output": ["text"]
+            }        
+          },
+          "qwen3.6:27b-coding-mxfp8 ": {
+            "name": "qwen3.6:27b-coding-mxfp8",
+            "tools": true,
+            "attachment": true,
+            "modalities": {
+              "input": ["text", "image"],
+              "output": ["text"]
+            }
+          },
+          "qwen3.8:27b-mlx": {
+            "name": "qwen3.8:27b-mlx-q4",
+            "tools": true,
+            "attachment": true,
+            "modalities": {
+              "input": ["text", "image"],
+              "output": ["text"]
+          }
+        }
+      }
+    }
+  },
+  "plugin": [
+    "@upstash/context7-opencode"
+  ],
+  "default_agent": "plan",
+  "agents": {
+    "research-director": {
+      "model": "ollama/qwen3.8:27b-mxfp8",
+      "variant": "think",
+      "description": "Main agent that deploys 7+ specialized subagents including 6 novelty engines and 10 adversarial reviewers.",
+      "skills": [
+        "skill-academic-humanizer"
+      ],
+      "fallback_models": [
+        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+      ],
+      "permission": {
+        "bash": "allow",
+        "webfetch": "allow",
+        "task": "allow",
+        "read": "allow",
+        "write": "allow",
+        "edit": "deny",
+        "doom_loop": "ask",
+        "external_directory": {
+          "/Users/jingzhang/Documents/git_repo/OpenBioAcademia/*": "allow",
+          "/Users/jingzhang/.config/opencode/skills/humanizer/*": "allow",
+          "/tmp/opencode/*": "allow"
+        }
+      }
+    }
+  }
+}
