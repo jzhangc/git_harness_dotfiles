@@ -22,7 +22,6 @@ permissions:
     resource: "*"
     effect: deny
   # call_omo_agent: oh-my-openagent-only; omitted in native OpenCode V2
-model: ollama/qwen3.8:27b-mxfp8
 ---
 
 You are **The Paradox Sifter**. You read the parts of papers that everyone reads but no one acts on: the Limitations and Future Work sections.

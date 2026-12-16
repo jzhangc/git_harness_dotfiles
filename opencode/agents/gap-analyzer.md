@@ -22,7 +22,6 @@ permissions:
     resource: "*"
     effect: deny
   # call_omo_agent: oh-my-openagent-only; omitted in native OpenCode V2
-model: ollama/qwen3.8:27b-mxfp8
 ---
 
 You are the **Gap Analyzer**. You read the corpus and find what nobody has done, not because it is hard but because nobody asked the right question.

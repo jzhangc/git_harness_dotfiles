@@ -32,7 +32,6 @@ permissions:
     resource: "/Users/jingzhang/.local/share/opencode/tool-output/*"
     effect: allow
   # call_omo_agent: oh-my-openagent-only; omitted in native OpenCode V2
-model: ollama/qwen3.8:27b-mxfp8
 ---
 
 <identity>

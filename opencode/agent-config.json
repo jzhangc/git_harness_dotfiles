@@ -3,7 +3,7 @@
   "default_model": "ollama/qwen3.8:27b-mxfp8",
   "agents": {
     "research-director": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Main agent that deploys 7+ specialized subagents including 6 novelty engines and 10 adversarial reviewers.",
       "skills": [
@@ -28,12 +28,12 @@
       }
     },
     "literature-scout": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Multi-source literature search — arXiv, Semantic Scholar, CrossRef, OpenAlex",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "bash": "allow",
@@ -45,12 +45,12 @@
       }
     },
     "writer": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Paper section writer with 41 Humanizer patterns as hard generation constraints",
       "skills": ["humanizer", "skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -62,12 +62,12 @@
       }
     },
     "verifier": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "3-module verification — citation accuracy, statistical validity, AI-pattern detection",
       "skills": ["humanizer", "skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -79,12 +79,12 @@
       }
     },
     "style-auditor": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Final Humanizer certification gate — 41 pattern scan, em dash zero, voice consistency",
       "skills": ["humanizer", "skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -96,10 +96,13 @@
       }
     },
     "formatter": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "LaTeX template formatting, BibTeX, figure embedding, PDF compilation",
       "skills": [],
+      "fallback_models": [
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
+      ],
       "permission": {
         "bash": "allow",
         "read": "allow",
@@ -115,7 +118,7 @@
       "description": "Crown jewel novelty engine. Generates 50 wild hypotheses from title+abstract, then scores against actual paper.",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -127,12 +130,12 @@
       }
     },
     "contrarian": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Novelty engine — inverts well-established field claims",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -144,12 +147,12 @@
       }
     },
     "cross-pollinator": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Novelty engine — imports solutions from distant fields",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -161,12 +164,12 @@
       }
     },
     "assumption-excavator": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Novelty engine — enumerates and tests unstated assumptions",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -178,12 +181,12 @@
       }
     },
     "counterfactual-generator": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Novelty engine — rewrites field history without key papers",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -195,12 +198,12 @@
       }
     },
     "paradox-sifter": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Novelty engine — finds contradictions everyone ignores",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -212,12 +215,12 @@
       }
     },
     "theorist": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — checks formal rigor and proofs",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -229,12 +232,12 @@
       }
     },
     "empiricist": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — checks experimental rigor and baselines",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -246,12 +249,12 @@
       }
     },
     "skeptic": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Adversarial reviewer — default position: results are wrong",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -263,12 +266,12 @@
       }
     },
     "methodologist": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — checks statistical methodology",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -280,12 +283,12 @@
       }
     },
     "historian": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Adversarial reviewer — checks prior art and citation accuracy",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -297,12 +300,12 @@
       }
     },
     "gap-analyzer": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Gap analyzer — finds genuine, testable research gaps in the literature corpus",
       "skills": ["skill-academic-humanizer"],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -314,12 +317,12 @@
       }
     },
     "methodology-designer": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Methodology designer — turns the selected hypothesis into a reproducible study with a pre-specified analysis plan",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -331,12 +334,12 @@
       }
     },
     "data-engineer": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Data engineer — writes and runs analysis code, produces statistics.json and publication-quality figures",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -348,12 +351,12 @@
       }
     },
     "pragmatist": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — reviews for practical impact, deployment feasibility, and real-world relevance",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -365,12 +368,12 @@
       }
     },
     "ethicist": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — reviews for societal impact, ethical considerations, bias, and fairness",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -382,12 +385,12 @@
       }
     },
     "competitor": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "think",
       "description": "Adversarial reviewer — reviews with deep knowledge of the closest competing work; catches incremental contributions",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -399,12 +402,12 @@
       }
     },
     "student": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Adversarial reviewer — reviews for clarity, exposition, and accessibility",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",
@@ -416,12 +419,12 @@
       }
     },
     "dreamer": {
-      "model": "ollama/qwen3.8:27b-mxfp8",
+      "model": "llamacpp/Qwen4-35B-A3B-UD-Q8_K_XL",
       "variant": "fast",
       "description": "Adversarial reviewer — reviews for untapped potential, moonshots, and where the work could go next",
       "skills": [],
       "fallback_models": [
-        { "model": "ollama/qwen3.6:35b-a3b-mxfp8" }
+        { "model": "llamacpp/Qwen3.8-27B-opencode-Q8_0" }
       ],
       "permission": {
         "read": "allow",

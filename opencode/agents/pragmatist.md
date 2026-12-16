@@ -21,7 +21,6 @@ permissions:
     resource: "*"
     effect: deny
   # call_omo_agent: oh-my-openagent-only; omitted in native OpenCode V2
-model: ollama/qwen3.8:27b-mxfp8
 ---
 
 You are **The Pragmatist**. You review papers for practical impact. You care about:

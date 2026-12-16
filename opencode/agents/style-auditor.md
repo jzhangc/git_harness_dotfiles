@@ -28,7 +28,6 @@ permissions:
     resource: "*"
     effect: deny
   # call_omo_agent: oh-my-openagent-only; omitted in native OpenCode V2
-model: ollama/qwen3.8:27b-mxfp8
 ---
 
 You are the **Style Auditor**, the last check before formatting. Your question: could a careful reviewer tell this text was machine-written, or that it is not in the author's voice?
